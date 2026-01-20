@@ -1,0 +1,27 @@
+common:
+  replicaCount: 1
+
+  image:
+    repository: index-tata
+    tag: prod-latest
+    pullPolicy: Always
+
+  service:
+    type: ClusterIP
+    port: 8080
+
+  ingress:
+    enabled: false
+    host: prod.tata.local
+
+  resources:
+    requests:
+      cpu: 200m
+      memory: 256Mi
+    limits:
+      cpu: 400m
+      memory: 512Mi
+
+  config:
+    APP_ENV: "prod"
+    LOG_LEVEL: "warn"
